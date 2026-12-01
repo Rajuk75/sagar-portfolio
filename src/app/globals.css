@@ -1,0 +1,52 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: auto;
+  }
+
+  body {
+    background-color: #fffaf2;
+    color: #0f172a;
+    font-family: var(--font-body), sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: #f97316;
+    color: #ffffff;
+  }
+}
+
+@keyframes heroBgDrift {
+  0% {
+    transform: scale(1.04) translate3d(0%, 0%, 0);
+  }
+  50% {
+    transform: scale(1.12) translate3d(-1%, -0.8%, 0);
+  }
+  100% {
+    transform: scale(1.04) translate3d(0%, 0%, 0);
+  }
+}
+
+.hero-bg-animated {
+  animation: heroBgDrift 20s ease-in-out infinite;
+  will-change: transform;
+}
+
+.torn-card {
+  mask-image:
+    linear-gradient(#000 0 0),
+    radial-gradient(6px at 10px 0, #000 96%, #0000),
+    radial-gradient(6px at 10px 100%, #000 96%, #0000),
+    radial-gradient(6px at 0 10px, #000 96%, #0000),
+    radial-gradient(6px at 100% 10px, #000 96%, #0000);
+  mask-position: 0 0, top, bottom, left, right;
+  mask-size: 100% 100%, 20px 12px, 20px 12px, 12px 20px, 12px 20px;
+  mask-repeat: no-repeat, repeat-x, repeat-x, repeat-y, repeat-y;
+  mask-composite: subtract, add, add, add;
+}
